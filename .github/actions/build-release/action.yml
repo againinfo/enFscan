@@ -1,0 +1,103 @@
+name: ''
+description: 'fscan '
+
+inputs:
+  mode:
+    description: ': release  snapshot'
+    required: true
+    default: 'snapshot'
+  go-version:
+    description: 'Go '
+    required: false
+    default: '1.20'
+  retention-days:
+    description: ''
+    required: false
+    default: '7'
+  release-args:
+    description: ' goreleaser '
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name:  Go 
+      uses: actions/setup-go@v5
+      with:
+        go-version: ${{ inputs.go-version }}
+        cache: true
+
+    - name:  C 
+      shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y gcc make mingw-w64 gcc-multilib g++-multilib
+
+    - name: 
+      shell: bash
+      run: |
+        go mod download
+        go mod verify
+
+    - name:  UPX
+      uses: crazy-max/ghaction-upx@v3
+      with:
+        install-only: true
+
+    - name:  GoReleaser 
+      uses: goreleaser/goreleaser-action@v6
+      with:
+        distribution: goreleaser
+        version: latest
+        args: release ${{ inputs.mode == 'snapshot' && '--snapshot' || '' }} --clean -f .github/conf/.goreleaser.yml ${{ inputs.release-args }}
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+        GITHUB_OWNER: ${{ github.repository_owner }}
+        GITHUB_REPO: ${{ github.event.repository.name }}
+        PROJECT_NAME: ${{ github.event.repository.name }}
+
+    - name: 
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: build-${{ inputs.mode }}-${{ github.run_id }}
+        path: |
+          dist/
+          dist-lite/
+        retention-days: ${{ inputs.retention-days }}
+
+    - name: 
+      shell: bash
+      if: always()
+      run: |
+        cat >> $GITHUB_STEP_SUMMARY << EOF
+        # 
+
+        |  |  |
+        |------|-----|
+        |  | \`${{ inputs.mode }}\` |
+        |  | \`${GITHUB_REF_NAME}\` |
+        |  | \`${GITHUB_SHA:0:7}\` |
+        | Go | \`$(go version | awk '{print $3}')\` |
+
+        ## 
+
+        ### fscan (Go )
+        $(if [ -d "dist" ]; then
+          echo "- : $(find dist -type f 2>/dev/null | wc -l)"
+          echo "- : $(du -sh dist 2>/dev/null | cut -f1)"
+        else
+          echo "- "
+        fi)
+
+        ### fscan-lite (C )
+        $(if [ -d "dist-lite" ]; then
+          echo "- : $(find dist-lite -type f 2>/dev/null | wc -l)"
+          echo "- : $(du -sh dist-lite 2>/dev/null | cut -f1)"
+        else
+          echo "- "
+        fi)
+
+        [](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+        EOF

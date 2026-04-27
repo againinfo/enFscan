@@ -1,0 +1,74 @@
+name: ✨ 
+description: 
+title: "[Feature] "
+labels: ["enhancement"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 
+      options:
+        -  (New Scan Capability)
+        -  (Performance)
+        -  (UX/CLI)
+        -  (Output Format)
+        -  (Configuration)
+        - /API (Integration/API)
+        -  (Other)
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 
+      description: 
+      placeholder: |
+         xxx ...
+        ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 
+      description: 
+      placeholder: |
+         -xxx ...
+        ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 
+      description: 
+      placeholder: |
+         xxx ...
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 
+      description: 
+      options:
+        -  - 
+        -  - 
+        -  - 
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: 
+      options:
+        - label:  PR

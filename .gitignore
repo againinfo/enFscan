@@ -1,0 +1,99 @@
+result.txt
+result.json
+main
+.idea
+fscan.exe
+fscan
+fscanapi.csv
+
+# IDE files / IDE 
+.vscode/
+.cursor/
+.cursorrules
+.claude/
+
+# Local development files / 
+*.local
+*.tmp
+*.temp
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# OS files / 
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Logs / 
+*.log
+logs/
+log/
+
+# Test coverage / 
+coverage.txt
+coverage.html
+*.cover
+*.out
+coverage*.out
+
+# Test artifacts / 
+*_report.txt
+*_output.txt
+*_test_*.txt
+race_report.txt
+test_output.txt
+
+# Build artifacts / 
+build/
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Web UI build / Web
+web-ui/node_modules/
+web-ui/dist/
+!web/dist/
+
+# Go specific / Go 
+vendor/
+*.test
+*.prof
+*.mem
+*.cpu
+__debug_bin*
+go.work
+go.work.sum
+
+# Performance profiling / 
+profiles/
+
+# Local development tools / 
+.air.toml
+air_tmp/
+
+# Todo files / Todo
+Todo.md
+*todo*.md
+*TODO*.md
+
+# Claude documentation / Claude
+.claude_docs/
+
+# Cleaner plugin artifacts / 
+cleanup.bat
+cleanup.sh
+cleanup_script_*
+
+# Compilation objects / 
+*.o
+*.a

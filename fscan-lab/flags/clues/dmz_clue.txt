@@ -1,0 +1,30 @@
+====================================
+    
+====================================
+
+ DMZ  FTP 
+
+
+  1. SSH /home/admin/.ssh/office_key
+  2.  VPN  (10.10.1.13)
+
+VPN 
+  - DMZ 10.10.1.13
+  - 10.10.2.2
+
+
+  1.  SSH 
+  2.  VPN 
+  3.  VPN 
+
+
+  # 
+  chmod 600 office_key
+
+  #  VPN 
+  ssh -i office_key root@10.10.1.13
+
+  # 
+  fscan -h 10.10.2.0/24
+
+

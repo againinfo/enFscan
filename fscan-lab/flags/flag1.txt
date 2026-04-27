@@ -1,0 +1,15 @@
+╔═══════════════════════════════════════════════════════╗
+║                   FLAG 1 - DMZ                    ║
+╚═══════════════════════════════════════════════════════╝
+
+ DMZ  Web 
+
+Flag: FSCAN_LAB{w3b_f1ng3rpr1nt_d1sc0v3ry}
+
+
+- DMZ FTPSMTPSSH
+- FTP 
+-  FTP: admin/123456
+
+fscan 
+  fscan -h 10.10.1.12 -m ftp -user admin -pwd 123456

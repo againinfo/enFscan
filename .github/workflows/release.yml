@@ -1,0 +1,42 @@
+name: 
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      snapshot:
+        description: ''
+        type: boolean
+        default: false
+      draft:
+        description: ''
+        type: boolean
+        default: false
+      prerelease:
+        description: ''
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: 
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 
+        uses: ./.github/actions/build-release
+        with:
+          mode: ${{ inputs.snapshot && 'snapshot' || 'release' }}
+          go-version: '1.20'
+          retention-days: '90'
+          release-args: ${{ inputs.draft && '--draft' || '' }} ${{ inputs.prerelease && '--prerelease' || '' }}

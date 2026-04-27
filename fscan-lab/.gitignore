@@ -1,0 +1,29 @@
+# fscan 
+docker/attacker/fscan
+
+# 
+backend/data/*.json
+flags/*.key
+flags/*.pub
+
+# Node modules
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Go
+backend/api
+*.exe
+*.exe~
+
+# Docker
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log

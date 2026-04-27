@@ -1,0 +1,2 @@
+FLAG 6  MySQL 
+mysql -h 10.10.4.40 -u root -pPassword -e "SELECT flag FROM secrets.flags WHERE id=1;"

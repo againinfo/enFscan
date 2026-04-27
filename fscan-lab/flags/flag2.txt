@@ -1,0 +1,20 @@
+╔═══════════════════════════════════════════════════════╗
+║                  FLAG 2 - FTP                     ║
+╚═══════════════════════════════════════════════════════╝
+
+ FTP  DMZ 
+
+Flag: FSCAN_LAB{ftp_w34k_p4ssw0rd_pwn}
+
+
+- 
+-  .ssh 
+- VPN  (10.10.1.13) 
+
+
+  /home/admin/.ssh/office_key  ( SSH )
+  /home/admin/next_step.txt     ()
+
+ VPN 
+  chmod 600 office_key
+  ssh -i office_key root@10.10.1.13

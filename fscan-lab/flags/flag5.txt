@@ -1,0 +1,2 @@
+FLAG 5  Redis 
+redis-cli -h 10.10.3.31 -a redis123 GET flag5

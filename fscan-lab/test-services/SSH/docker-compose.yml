@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  ssh:
+    build: .
+    container_name: ssh_test
+    hostname: ssh-target
+    ports:
+      - "2222:22"  # 2222
+    networks:
+      - test-network
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+
+networks:
+  test-network:
+    driver: bridge
+
+# volumes.ssh
+# authorized_keysCOPY

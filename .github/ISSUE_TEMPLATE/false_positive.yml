@@ -1,0 +1,117 @@
+name: 🎯 /
+description: 
+title: "[Accuracy]  - /"
+labels: ["accuracy"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+         fscan 
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: 
+      options:
+        -  (False Positive) - 
+        -  (False Negative) - 
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 
+      options:
+        - 
+        - 
+        - 
+        - 
+        - POC/
+        - Web
+        - 
+    validations:
+      required: true
+
+  - type: textarea
+    id: fscan-output
+    attributes:
+      label: fscan 
+      description: IP
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 
+      description: 
+      placeholder: |
+         /  xxx /  xxx...
+        :  nmap// ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: target-os
+    attributes:
+      label: 
+      options:
+        - Windows Server 2022
+        - Windows Server 2019
+        - Windows Server 2016
+        - Windows 10/11
+        - Ubuntu
+        - CentOS/RHEL
+        - Debian
+        -  Linux
+        - 
+        - 
+    validations:
+      required: true
+
+  - type: dropdown
+    id: network
+    attributes:
+      label: 
+      options:
+        - 
+        - 
+        - VPN
+        - 
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: 
+      description:  fscan 
+      placeholder: "fscan -h x.x.x.x -p 1-65535 -pwdf pass.txt"
+      render: shell
+    validations:
+      required: true
+
+  - type: dropdown
+    id: version
+    attributes:
+      label: fscan 
+      options:
+        - 2.1.0
+        - 2.0.1
+        - 2.0.0
+        - 1.8.4
+        - /
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 
+      description: 
+      placeholder: |
+         xxx ...
+         xxx ...

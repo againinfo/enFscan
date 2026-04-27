@@ -1,0 +1,9 @@
+============================================
+    MSSQL 
+============================================
+
+ MSSQL 
+
+Flag: FSCAN_LAB{mssql_s4_4cc0unt_pwn3d}
+
+ master.dbo.secrets 

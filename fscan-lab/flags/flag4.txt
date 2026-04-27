@@ -1,0 +1,20 @@
+╔═══════════════════════════════════════════════════════╗
+║               FLAG 4 -                ║
+╚═══════════════════════════════════════════════════════╝
+
+
+
+Flag: FSCAN_LAB{rsync_b4ckup_l34k}
+
+
+  ✓ prod_redis.conf     -  Redis 
+  ✓ prod_hosts.txt      - 
+  ✓ ssh_keys/prod_jump_key - 
+
+
+-  Redis  Redis (10.10.3.31)
+- Redis 
+-  Redis  SSH 
+
+
+  rsync -av rsync://10.10.2.22/backup/credentials/ ./

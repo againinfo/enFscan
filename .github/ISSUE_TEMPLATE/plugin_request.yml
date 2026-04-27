@@ -1,0 +1,88 @@
+name: 🔌 /
+description: 
+title: "[Plugin] /"
+labels: ["plugin", "enhancement"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        fscan 
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: 
+      options:
+        - / (New Service)
+        -  (New Brute Force)
+        -  POC (New POC)
+        -  (New Fingerprint)
+    validations:
+      required: true
+
+  - type: input
+    id: service
+    attributes:
+      label: /
+      placeholder: ": Kafka, ClickHouse, etcd, Consul"
+    validations:
+      required: true
+
+  - type: input
+    id: port
+    attributes:
+      label: 
+      placeholder: ": 9092, 8123, 2379"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 
+      description: /
+      placeholder: |
+         xxx ...
+        ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: detection
+    attributes:
+      label: 
+      description: /
+      placeholder: |
+        Banner : xxx
+        : xxx
+        : xxx
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: 
+      description: 
+      placeholder: |
+        - : https://...
+        - : https://...
+        - CVE: CVE-xxxx-xxxx
+
+  - type: dropdown
+    id: prevalence
+    attributes:
+      label: 
+      description: 
+      options:
+        -  ()
+        -  ()
+        - 
+        - 
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: 
+      options:
+        - label:  PR
+        - label: 

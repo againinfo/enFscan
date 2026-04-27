@@ -1,0 +1,2 @@
+FLAG 7 ( Flag)  MongoDB 
+mongosh mongodb://admin:mongo123@10.10.4.43/admin --eval "db.admin_secrets.find({type:'flag'}).pretty()"

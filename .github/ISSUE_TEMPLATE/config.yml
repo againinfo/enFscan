@@ -1,0 +1,11 @@
+# Issue 
+#  issue
+blank_issues_enabled: false
+
+contact_links:
+  - name: 📖 
+    url: https://github.com/shadow1ng/fscan/blob/main/README.md
+    about:  Issue 
+  - name: 💬 
+    url: https://github.com/shadow1ng/fscan/discussions
+    about:  Discussions
